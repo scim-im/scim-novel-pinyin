@@ -98,11 +98,9 @@ inline void compute_lower_value(const PinyinCustomSettings &custom,
 				PinyinKey in_keys[], 
 				PinyinKey out_keys[], 
 				int phrase_length){
-    PinyinKey aKey = in_keys[0];
-    
     for ( int i = 0; i < phrase_length; i++){
 	int k; int sel;
-	aKey = in_keys[i];
+	PinyinKey aKey = in_keys[i];
 	//deal with initial
 	sel = aKey.m_initial;
 	for( k = aKey.m_initial - 1; k >= PINYIN_ZeroInitial; k--){
@@ -147,11 +145,9 @@ inline void compute_upper_value(const PinyinCustomSettings &custom,
 				PinyinKey in_keys[], 
 				PinyinKey out_keys[],
 				int phrase_length){
-    PinyinKey aKey = in_keys[0];
-    
     for ( int i = 0; i < phrase_length; i++){
 	int k; int sel;
-	aKey = in_keys[i];
+	PinyinKey aKey = in_keys[i];
 	//deal with initial
 	sel = aKey.m_initial;
 	for( k = aKey.m_initial + 1; k <= PINYIN_LastInitial; k++){

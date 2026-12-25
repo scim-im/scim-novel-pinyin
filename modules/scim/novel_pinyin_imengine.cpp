@@ -182,19 +182,19 @@ bool PinyinFactory::init (){
 	fprintf(stderr, "data file format updated, clean old files.\n");
 	if (!m_pinyin_global.clean_old_files(user_dir.c_str(), GB_PHRASE_FILENAME) ){
 	    fprintf(stderr, "can't clean old data file - %s.\n", GB_PHRASE_FILENAME);
-	    exit(1);
+	    return false;
 	}
 	if (!m_pinyin_global.clean_old_files(user_dir.c_str(), GBK_PHRASE_FILENAME) ){
 	    fprintf(stderr, "can't clean old data file - %s.\n", GBK_PHRASE_FILENAME);
-	    exit(1);
+	    return false;
 	}
 	if (!m_pinyin_global.clean_old_files(user_dir.c_str(), BIGRAM_FILENAME) ){
 	    fprintf(stderr,  "can't clean old data file - %s.\n", BIGRAM_FILENAME);
-	    exit(1);
+	    return false;
 	}
 	if (!m_pinyin_global.mark_version(user_dir.c_str()) ){
 	    fprintf(stderr, "can't save version file.\n");
-	    exit(1);
+	    return false;
 	}
     }
 
@@ -205,26 +205,22 @@ bool PinyinFactory::init (){
     bool retval = m_pinyin_global.load_pinyin_table(PINYIN_TABLE_FILENAME);
     if ( !retval ) {
 	fprintf(stderr, "can't load pinyin table %s.\n", PINYIN_TABLE_FILENAME);
-	fprintf(stderr, "exit!\n");
-	exit(1);
+	return false;
     }
     retval = m_pinyin_global.load_phrase_index(1, GB_PHRASE_FILENAME);
     if ( !retval ) {
 	fprintf(stderr, "can't load phrase index %s.\n", GB_PHRASE_FILENAME);
-	fprintf(stderr, "exit!\n");
-	exit(1);
+	return false;
     }
     retval = m_pinyin_global.load_phrase_index(2, GBK_PHRASE_FILENAME);
     if ( !retval ) {
 	fprintf(stderr, "can't load phrase index %s.\n", GBK_PHRASE_FILENAME);
-	fprintf(stderr, "exit!\n");
-	exit(1);
+	return false;
     }
     retval = m_pinyin_global.attach_bigram(sys_bigram.c_str(), user_bigram.c_str());
     if ( !retval ) {
 	fprintf(stderr, "can't load bigram db %s and %s.\n", sys_bigram.c_str(), user_bigram.c_str());
-	fprintf(stderr, "exit!\n");
-	exit(1);
+	return false;
     }
     bool tone                = false;
     bool dynamic_adjust        = true;
@@ -529,6 +525,11 @@ void
 PinyinFactory::reload_config (const ConfigPointer &config)
 {
     m_config = config;
+    // init () reloads the phrase indexes from disk and may now fail instead
+    // of exiting, which would also skip the save in the destructor: save
+    // what has been learned first.
+    if (m_valid)
+        save_user_library ();
     m_valid = init ();
 }
 
@@ -1680,7 +1681,7 @@ PinyinInstance::calc_lookup_table (){
     phrase_token_t last_token = sentence_start;
     phrase_token_t * cur_token = &g_array_index(m_results, phrase_token_t, m_lookup_caret);
     if ( *cur_token ){
-	for ( size_t i = m_lookup_caret - 1; i >= 0; --i){
+	for ( size_t i = m_lookup_caret; i-- > 0; ){
 	    cur_token = &g_array_index(m_results, phrase_token_t, i);
 	    if ( * cur_token ) {
 		last_token = * cur_token;

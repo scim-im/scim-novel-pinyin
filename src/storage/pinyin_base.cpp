@@ -805,7 +805,7 @@ PinyinParser::normalize (PinyinKey &key)
 
     const PinyinReplaceRulePair *p = std_lite::lower_bound (rules_start, rules_end, kp, PinyinReplaceRulePairLessThan ());
 
-    if (p->initial == kp.initial && p->final == kp.final) {
+    if (p != rules_end && p->initial == kp.initial && p->final == kp.final) {
         key.set_initial (p->new_initial);
         key.set_final (p->new_final);
     }
