@@ -234,7 +234,7 @@ bool SubPhraseIndex::load(MemoryChunk * chunk,
     char * buf_begin = (char *)chunk->begin();
     chunk->get_content(offset, &m_total_freq, sizeof(guint32));
     offset += sizeof(guint32);
-    table_offset_t index_one, index_two, index_three;
+    table_offset_t index_one = 0, index_two = 0, index_three = 0;
     chunk->get_content(offset, &index_one, sizeof(table_offset_t));
     offset += sizeof(table_offset_t);
     chunk->get_content(offset, &index_two, sizeof(table_offset_t));
@@ -294,8 +294,8 @@ bool FacadePhraseIndex::load_text(guint8 phrase_index, FILE * infile){
     while ( !feof(infile)){
         fscanf(infile, "%s", pinyin);
         fscanf(infile, "%s", phrase);
-        fscanf(infile, "%ld", &token);
-	fscanf(infile, "%ld", &freq);
+        fscanf(infile, "%u", &token);
+	fscanf(infile, "%zu", &freq);
 	if ( feof(infile) )
 	    break;
 

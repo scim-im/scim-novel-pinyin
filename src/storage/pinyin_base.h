@@ -24,8 +24,7 @@
  *  @brief the definitions of pinyin related classes and structs.
  */
 
-#ifndef PINYIN_BASE_H
-#define PINYIN_BASE_H
+#pragma once
 
 #include <glib.h>
 
@@ -558,6 +557,8 @@ public:
 class PinyinValidator
 {
 public:
+    virtual ~PinyinValidator () {}
+
     /**
      * Overloaded operator () function to validate a pinyin key.
      *
@@ -724,5 +725,3 @@ int pinyin_compare_tone (const PinyinCustomSettings &custom,
 };
 
 using namespace novel;
-
-#endif

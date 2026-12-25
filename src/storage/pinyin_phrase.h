@@ -20,8 +20,7 @@
  *  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
  */
 
-#ifndef PINYIN_PHRASE_H
-#define PINYIN_PHRASE_H
+#pragma once
 
 #include <string.h>
 #include "stl_lite.h"
@@ -190,7 +189,7 @@ struct PinyinIndexItem{
     phrase_token_t m_token;
     PinyinKey m_keys[phrase_length];
 public:
-    PinyinIndexItem<phrase_length>(PinyinKey * keys, phrase_token_t token){
+    PinyinIndexItem(PinyinKey * keys, phrase_token_t token){
 	memmove(m_keys, keys, sizeof(PinyinKey) * phrase_length);
 	m_token = token;
     }
@@ -294,5 +293,3 @@ class PhraseExactLessThanWithToken
 };
 
 using namespace novel;
-
-#endif

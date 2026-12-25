@@ -150,10 +150,10 @@ PinyinFactory::PinyinFactory (const ConfigPointer &config)
       m_always_show_lookup(true),
       m_show_all_keys (false),
       m_valid(false),
-      m_shuang_pin(false),
-      m_shuang_pin_scheme (SHUANG_PIN_STONE),
       m_last_time ((time_t)0),
-      m_save_period ((time_t)300)
+      m_save_period ((time_t)300),
+      m_shuang_pin(false),
+      m_shuang_pin_scheme (SHUANG_PIN_STONE)
 {
     set_languages ("zh_CN,zh_TW,zh_HK,zh_SG");
 
@@ -1049,6 +1049,8 @@ PinyinInstance::refresh_pinyin_scheme_property ()
             case SHUANG_PIN_LIUSHI:
                 tip = _pinyin_sp_liushi_property.get_label ();
                 break;
+            default:
+                break;
         }
         _pinyin_scheme_property.set_label ("双");
     } else {
@@ -1690,7 +1692,7 @@ PinyinInstance::calc_lookup_table (){
 	    }
 	}
     }else
-	last_token = NULL;
+	last_token = 0;
 
     PhraseItemWithFreq item;
     
@@ -1782,7 +1784,7 @@ PinyinInstance::calc_lookup_table (){
 	    }
 	}
 	g_array_sort(m_phrase_items_with_freq, lookup_table_sort);
-	phrase_token_t last_token = NULL;
+	phrase_token_t last_token = 0;
 	for ( size_t m = 0; m < m_phrase_items_with_freq->len; ++m){
 	    PhraseItemWithFreq * item = &g_array_index(m_phrase_items_with_freq, PhraseItemWithFreq, m);
 	    if ( last_token != item->m_token )

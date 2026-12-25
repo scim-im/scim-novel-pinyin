@@ -20,8 +20,7 @@
  *  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
  */
 
-#ifndef LOOKUP_H
-#define LOOKUP_H
+#pragma once
 
 #include <float.h>
 #include <glib.h>
@@ -42,7 +41,7 @@ struct lookup_value_t{
     gfloat m_poss;
     gint32 m_last_step;
     lookup_value_t(gfloat poss = FLT_MAX){
-	m_handles[0] = NULL; m_handles[1] = NULL;
+	m_handles[0] = 0; m_handles[1] = 0;
 	m_poss = poss;
 	m_last_step = -1;
     }
@@ -82,13 +81,8 @@ public:
 
 class PinyinLookup{
 private:
-#if defined(__GNUC__) && ((__GNUC__ * 100 + __GNUC_MINOR__ ) >= 600)
     static constexpr gfloat bigram_lambda = LAMBDA_PARAMETER;
     static constexpr gfloat unigram_lambda = 1 - LAMBDA_PARAMETER;
-#else
-    static const gfloat bigram_lambda = LAMBDA_PARAMETER;
-    static const gfloat unigram_lambda = 1 - LAMBDA_PARAMETER;    
-#endif
 
     PhraseItem m_cache_phrase_item;
 protected:
@@ -145,5 +139,3 @@ public:
     /* destroy pinyin table lookup array */
     bool destroy_pinyin_lookup(PhraseIndexRanges ranges);
 };
-
-#endif

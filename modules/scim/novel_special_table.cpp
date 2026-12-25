@@ -114,10 +114,6 @@ _hex_to_wide_string (const String &str)
 }
 
 class SpecialKeyItemLessThanByKey
-	: public std::binary_function <
-				std::pair <String, String>,
-				std::pair <String, String>,
-				bool>
 {
 public:
 	bool operator () (const std::pair <String, String> & lhs,
@@ -131,10 +127,6 @@ public:
 };
 
 class SpecialKeyItemLessThanByKeyStrictLength
-	: public std::binary_function <
-				std::pair <String, String>,
-				std::pair <String, String>,
-				bool>
 {
 	size_t m_min_len;
 public:

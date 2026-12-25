@@ -203,9 +203,9 @@ bool PinyinLookup::search_unigram(IBranchIterator * iter, int nstep, int npinyin
     if ( NO_CONSTRAINT == constraint->m_type ){
 	bool found = false;
 	for ( size_t i = 1; i < m_table_cache->len && i <= MAX_PHRASE_LENGTH; ++i){
-	lookup_constraint_t * constraint = &g_array_index(m_constraints, lookup_constraint_t, nstep + i - 1);
-	if ( constraint->m_type != NO_CONSTRAINT )
-	    continue;
+	    lookup_constraint_t * constraint = &g_array_index(m_constraints, lookup_constraint_t, nstep + i - 1);
+	    if ( constraint->m_type != NO_CONSTRAINT )
+		continue;
 	    PhraseIndexRanges * ranges = &g_array_index(m_table_cache,PhraseIndexRanges, i);
 	    for ( size_t m = 0; m < PHRASE_INDEX_LIBRARY_COUNT; ++m){
 		GArray * array = (*ranges)[m];
@@ -230,8 +230,6 @@ bool PinyinLookup::search_bigram(IBranchIterator * iter,
     lookup_constraint_t* constraint = &g_array_index(m_constraints, lookup_constraint_t, nstep);
     if ( CONSTRAINT_NOSEARCH == constraint->m_type )
 	return false;
-    GArray * lookup_content = (GArray *) g_ptr_array_index(m_steps_content, nstep);
-
     bool found = false;
     BigramPhraseArray bigram_phrase_items = g_array_new(FALSE, FALSE, 
 					       sizeof(BigramPhraseItem));
@@ -384,7 +382,7 @@ bool PinyinLookup::final_step(MatchResults & results){
     g_array_set_size(results, m_steps_content->len);
     for ( size_t i = 0 ; i < m_steps_content->len ; ++i){
 	phrase_token_t * token = &g_array_index(results, phrase_token_t, i);
-	*token = NULL;
+	*token = 0;
     }
     //find max element
     size_t last_step_pos = m_steps_content->len - 1;
@@ -435,7 +433,7 @@ bool PinyinLookup::train_result(PinyinKeyVector keys, CandidateConstraints const
     guint32 train_factor = 23;
     for ( size_t i = 0; i < constraints->len; ++i){
 	phrase_token_t * token = &g_array_index(results, phrase_token_t, i);
-	if ( *token == NULL )
+	if ( *token == 0 )
 	    continue;
 	lookup_constraint_t * constraint = &g_array_index(constraints, lookup_constraint_t, i);
 	if (train_next || CONSTRAINT_ONESTEP == constraint->m_type ){
@@ -489,7 +487,7 @@ bool PinyinLookup::convert_to_utf8(MatchResults results, /* out */ char * & resu
     result_string = g_strdup("");
     for ( size_t i = 0; i < results->len; ++i){
 	phrase_token_t * token = &g_array_index(results, phrase_token_t, i);
-	if ( NULL == *token )
+	if ( 0 == *token )
 	    continue;
 	m_phrase_index->get_phrase_item(*token, m_cache_phrase_item);
 	utf16_t buffer[MAX_PHRASE_LENGTH];
@@ -528,7 +526,7 @@ bool PinyinLookup::add_constraint(CandidateConstraints constraints, size_t index
 }
 
 bool PinyinLookup::clear_constraint(CandidateConstraints constraints, size_t index){
-    if ( index < 0 || index >= constraints->len )
+    if ( index >= constraints->len )
 	return false;
     lookup_constraint_t * constraint = &g_array_index(constraints, lookup_constraint_t, index);
     if (constraint->m_type == NO_CONSTRAINT)

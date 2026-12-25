@@ -1061,9 +1061,6 @@ __default_parser_parse_recursive (const PinyinValidator &validator,
                                                                  start + first_len);
 
 
-	DefaultParserCacheElement* best_remained_element = &g_array_index
-	    (cache, DefaultParserCacheElement, best_remained_start);		
-
                 // A better seq was found.
                 if (remained_len != 0 && (remained_len + first_len) >= (best_remained_len + best_first_len) &&
                     (remained_keys <= best_remained_keys || best_remained_keys == 0)) {

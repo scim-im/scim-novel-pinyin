@@ -485,8 +485,8 @@ bool PinyinLargeTable::load_text(FILE * infile){
     while ( !feof(infile)){
         fscanf(infile, "%s", pinyin);
         fscanf(infile, "%s", phrase);
-        fscanf(infile, "%ld", &token);
-	fscanf(infile, "%ld", &freq);	
+        fscanf(infile, "%u", &token);
+	fscanf(infile, "%zu", &freq);	
 	
 	PinyinDefaultParser parser;
 	NullPinyinValidator validator;
@@ -591,7 +591,6 @@ bool PinyinLengthIndexLevel::load(MemoryChunk * chunk, table_offset_t offset, ta
 	    break;							\
 	}
 	switch ( i ){
-	    CASE(0);
 	    CASE(1);
 	    CASE(2);
 	    CASE(3);
