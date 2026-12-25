@@ -171,16 +171,12 @@ bool PinyinFactory::init (){
                                      String (SCIM_PATH_DELIM_STRING) +
                                      String (SPECIAL_TABLE_FILENAME));
 
-    String home_dir    (scim_get_home_dir());
-
     String str;
-    String user_dir (home_dir + 
-		     String(SCIM_PATH_DELIM_STRING) +
-		     String(".scim") +
+    String user_dir (scim_get_user_data_dir () +
 		     String(SCIM_PATH_DELIM_STRING) +
 		     String("novel-pinyin"));
-    
-    mkdir(user_dir.c_str(), 0700);
+
+    scim_make_dir (user_dir);
     
     if (!m_pinyin_global.check_version(user_dir.c_str())){
 	fprintf(stderr, "data file format updated, clean old files.\n");

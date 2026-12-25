@@ -200,10 +200,7 @@ bool PinyinGlobal::load_pinyin_table (const char * filename){
 }
 
 bool PinyinGlobal::load_phrase_index(guint8 phrase_index, const char * filename){
-    String home_dir (scim_get_home_dir());
-    String user_data_directory = home_dir +
-	String (SCIM_PATH_DELIM_STRING) +
-	String (".scim") + 
+    String user_data_directory = scim_get_user_data_dir () +
 	String (SCIM_PATH_DELIM_STRING) +
 	String("novel-pinyin");
     String user_phrase_index = user_data_directory + 
@@ -229,10 +226,7 @@ bool PinyinGlobal::unload_phrase_index(guint8 phrase_index){
 }
 
 bool PinyinGlobal::save_phrase_index(guint8 phrase_index, const char * filename){
-    String home_dir (scim_get_home_dir());
-    String user_data_directory = home_dir +
-	String (SCIM_PATH_DELIM_STRING) +
-	String (".scim") + 
+    String user_data_directory = scim_get_user_data_dir () +
 	String (SCIM_PATH_DELIM_STRING) +
 	String("novel-pinyin");
     String user_phrase_index = user_data_directory + 
