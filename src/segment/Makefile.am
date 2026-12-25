@@ -19,10 +19,10 @@ MAINTAINERCLEANFILES    = Makefile.in
 
 AM_CPPFLAGS		= -I$(top_srcdir)/src/include \
 			  -I$(top_srcdir)/src/storage \
-			  @GLIB2_CPPFLAGS@
+			  @GLIB2_CFLAGS@
 
 noinst_PROGRAMS		= mmseg
 
 mmseg_SOURCES		= mmseg.cpp
 
-mmseg_LDADD		= @GLIB2_LDFLAGS@
+mmseg_LDADD		= @GLIB2_LIBS@ @DB_LIBS@

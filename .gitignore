@@ -1,0 +1,44 @@
+# autotools
+Makefile
+Makefile.in
+/aclocal.m4
+/autom4te.cache/
+/build-aux/
+/config.h
+/config.h.in
+/config.log
+/config.status
+/configure
+/configure~
+/config.h.in~
+/libtool
+/stamp-h1
+/m4/
+/ABOUT-NLS
+/scim-novel-pinyin.spec
+# gettext
+/po/*
+!/po/*.po
+!/po/LINGUAS
+!/po/Makevars
+!/po/POTFILES.in
+# build output
+.deps/
+.libs/
+*.o
+*.lo
+*.la
+*.gmo
+/scim-novel-pinyin-*.tar.*
+/src/segment/mmseg
+/src/training/gen_ngram
+/src/training/gen_unigram
+/src/training/estimate_interpolation
+/tests/include/test_memory_chunk
+/tests/lookup/test_simple_lookup
+/tests/storage/test_ngram
+/tests/storage/test_parser
+/tests/storage/test_phrase_index
+/tests/storage/test_pinyin_index
+/utils/storage/gen_binary_files
+/utils/storage/gen_pinyin_table

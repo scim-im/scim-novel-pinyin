@@ -19,18 +19,18 @@ MAINTAINERCLEANFILES    = Makefile.in
 
 AM_CPPFLAGS		= -I$(top_srcdir)/src/include \
 			  -I$(top_srcdir)/src/storage \
-			  @GLIB2_CPPFLAGS@
+			  @GLIB2_CFLAGS@
 
 noinst_PROGRAMS		= gen_ngram gen_unigram estimate_interpolation
 
 gen_ngram_SOURCES	= gen_ngram.cpp
 
-gen_ngram_LDADD		= ../storage/libstorage.la @GLIB2_LDFLAGS@
+gen_ngram_LDADD		= ../storage/libstorage.la @GLIB2_LIBS@ @DB_LIBS@
 
 gen_unigram_SOURCES     = gen_unigram.cpp
 
-gen_unigram_LDADD       = ../storage/libstorage.la @GLIB2_LDFLAGS@
+gen_unigram_LDADD       = ../storage/libstorage.la @GLIB2_LIBS@ @DB_LIBS@
 
 estimate_interpolation_SOURCES = estimate_interpolation.cpp
 
-estimate_interpolation_LDADD = ../storage/libstorage.la @GLIB2_LDFLAGS@
+estimate_interpolation_LDADD = ../storage/libstorage.la @GLIB2_LIBS@ @DB_LIBS@

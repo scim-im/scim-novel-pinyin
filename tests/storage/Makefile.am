@@ -17,7 +17,7 @@
 
 AM_CPPFLAGS             = -I$(top_srcdir)/src/include \
 			  -I$(top_srcdir)/src/storage \
-			  @GLIB2_CPPFLAGS@
+			  @GLIB2_CFLAGS@
 
 noinst_PROGRAMS          = test_parser \
 			   test_pinyin_index \
@@ -26,16 +26,16 @@ noinst_PROGRAMS          = test_parser \
 
 test_parser_SOURCES    = test_parser.cpp
 
-test_parser_LDADD      = ../../src/storage/libstorage.la @GLIB2_LDFLAGS@
+test_parser_LDADD      = ../../src/storage/libstorage.la @GLIB2_LIBS@ @DB_LIBS@
 
 test_pinyin_index_SOURCES    = test_pinyin_index.cpp
 
-test_pinyin_index_LDADD      = ../../src/storage/libstorage.la @GLIB2_LDFLAGS@
+test_pinyin_index_LDADD      = ../../src/storage/libstorage.la @GLIB2_LIBS@ @DB_LIBS@
 
 test_phrase_index_SOURCES = test_phrase_index.cpp
 
-test_phrase_index_LDADD = ../../src/storage/libstorage.la @GLIB2_LDFLAGS@
+test_phrase_index_LDADD = ../../src/storage/libstorage.la @GLIB2_LIBS@ @DB_LIBS@
 
 test_ngram_SOURCES	= test_ngram.cpp
 
-test_ngram_LDADD	= ../../src/storage/libstorage.la @GLIB2_LDFLAGS@
+test_ngram_LDADD	= ../../src/storage/libstorage.la @GLIB2_LIBS@ @DB_LIBS@

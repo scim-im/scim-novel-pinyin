@@ -19,3 +19,5 @@ SUBDIRS 		= po src utils modules tests data
 
 ACLOCAL_AMFLAGS		= -I m4
 
+EXTRA_DIST		= autogen.sh THANKS
+

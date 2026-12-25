@@ -13,5 +13,6 @@ icon_DATA		= novel-pinyin.png
 
 EXTRA_DIST= novel-pinyin.png special_table \
 	    bigram.db  gb_char.bin \
-	    gbk_char.bin  pinyin_index.bin
+	    gbk_char.bin  pinyin_index.bin \
+	    gb_char.table gbk_char.table
 

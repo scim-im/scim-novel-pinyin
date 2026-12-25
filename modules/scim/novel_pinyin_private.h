@@ -26,15 +26,14 @@
  * $Id: novel_pinyin_private.h,v 1.1.1.1 2005/01/06 13:31:02 suzhe Exp $
  */
 
-#ifndef __NOVEL_PINYIN_PRIVATE_H
-#define __NOVEL_PINYIN_PRIVATE_H
+#pragma once
 
 // Include scim configuration header
 #ifdef HAVE_CONFIG_H
   #include <config.h>
 #endif
 
-#if defined(HAVE_LIBINTL_H) && defined(ENABLE_NLS)
+#ifdef ENABLE_NLS
   #include <libintl.h>
   #define _(String) dgettext(GETTEXT_PACKAGE,String)
   #define N_(String) (String)
@@ -47,8 +46,6 @@
 #endif
 
 #define NOVEL_PINYIN_KEY_MAXLEN    7
-
-#endif //__NOVEL_PINYIN_PRIVATE_H
 
 /*
 vi:ts=4:nowrap:ai:expandtab

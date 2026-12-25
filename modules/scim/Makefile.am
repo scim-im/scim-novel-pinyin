@@ -18,12 +18,11 @@
 AM_CPPFLAGS             = -I$(top_srcdir)/src/include \
 			  -I$(top_srcdir)/src/storage \
 			  -I$(top_srcdir)/src/lookup \
-			  -DGETTEXT_PACKAGE=\"@GETTEXT_PACKAGE@\" \
                           -DSCIM_ICONDIR=\"@SCIM_ICONDIR@\" \
-                          -DNOVEL_PINYIN_LOCALEDIR=\"$(datadir)/locale\" \
+                          -DNOVEL_PINYIN_LOCALEDIR=\"$(localedir)\" \
                           -DNOVEL_PINYIN_DATADIR=\"@NOVEL_PINYIN_DATADIR@\" \
                           -DNOVEL_PINYIN_ICON_FILE=\"@SCIM_ICONDIR@/novel-pinyin.png\" \
-			  @GLIB2_CPPFLAGS@
+			  @GLIB2_CFLAGS@
 
 noinst_PROGRAMS          = 
 
@@ -48,11 +47,10 @@ novel_pinyin_imengine_setup_la_CFLAGS  = @SCIM_GTKUTILS_CFLAGS@ @SCIM_CFLAGS@
 novel_pinyin_imengine_setup_la_CXXFLAGS= @SCIM_GTKUTILS_CFLAGS@ @SCIM_CFLAGS@
 
 novel_pinyin_imengine_setup_la_LDFLAGS = -avoid-version \
-					-rpath $(setupmoduledir) \
 					-module \
-					@LIBTOOL_EXPORT_OPTIONS@ \
-					@SCIM_LIBS@ \
-					@SCIM_GTKUTILS_LIBS@
+					@LIBTOOL_EXPORT_OPTIONS@
+
+novel_pinyin_imengine_setup_la_LIBADD = @SCIM_GTKUTILS_LIBS@ @SCIM_LIBS@ @LTLIBINTL@
 
 moduledir               = @SCIM_MODULEDIR@/IMEngine
 module_LTLIBRARIES      = novel_pinyin.la
@@ -73,14 +71,20 @@ novel_pinyin_la_CFLAGS        = @SCIM_CFLAGS@
 novel_pinyin_la_CXXFLAGS      = @SCIM_CFLAGS@
 
 novel_pinyin_la_LDFLAGS       = -avoid-version \
-				-rpath $(moduledir) \
 				-module \
-				@LIBTOOL_EXPORT_OPTIONS@ \
-				@SCIM_LIBS@ \
-				@GLIB2_LDFLAGS@ 
+				@LIBTOOL_EXPORT_OPTIONS@
 
 novel_pinyin_la_LIBADD        = libnovel_pinyin.la \
 				../../src/storage/libstorage.la \
-                                ../../src/lookup/liblookup.la
-				
+				../../src/lookup/liblookup.la \
+				@SCIM_LIBS@ @GLIB2_LIBS@ @DB_LIBS@ @LTLIBINTL@
+
+# SCIM loads modules with dlopen(3); the libtool archives are not needed.
+install-data-hook:
+	rm -f $(DESTDIR)$(moduledir)/novel_pinyin.la
+	rm -f $(DESTDIR)$(setupmoduledir)/novel-pinyin-imengine-setup.la
+
+uninstall-hook:
+	rm -f $(DESTDIR)$(moduledir)/novel_pinyin.so
+	rm -f $(DESTDIR)$(setupmoduledir)/novel-pinyin-imengine-setup.so
 

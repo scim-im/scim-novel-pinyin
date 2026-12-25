@@ -18,10 +18,10 @@
 AM_CPPFLAGS             = -I$(top_srcdir)/src/include \
 			  -I$(top_srcdir)/src/storage \
 			  -I$(top_srcdir)/src/lookup \
-			  @GLIB2_CPPFLAGS@
+			  @GLIB2_CFLAGS@
 
 noinst_PROGRAMS          = test_simple_lookup 
 
 test_simple_lookup_SOURCES = test_simple_lookup.cpp
 
-test_simple_lookup_LDADD   = ../../src/storage/libstorage.la ../../src/lookup/liblookup.la @GLIB2_LDFLAGS@
+test_simple_lookup_LDADD   = ../../src/storage/libstorage.la ../../src/lookup/liblookup.la @GLIB2_LIBS@ @DB_LIBS@

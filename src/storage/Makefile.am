@@ -17,7 +17,7 @@
 
 AM_CPPFLAGS             = -I$(top_srcdir)/src/include \
 			  -I$(top_srcdir)/src/storage \
-			  @GLIB2_CPPFLAGS@
+			  @GLIB2_CFLAGS@
 
 noinst_HEADERS          = pinyin_large_table.h \
 			  pinyin_base.h \

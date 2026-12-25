@@ -17,14 +17,14 @@
 
 AM_CPPFLAGS             = -I$(top_srcdir)/src/include \
 			  -I$(top_srcdir)/src/storage \
-			  @GLIB2_CPPFLAGS@
+			  @GLIB2_CFLAGS@
 
 noinst_PROGRAMS          = gen_pinyin_table gen_binary_files
 
 gen_pinyin_table_SOURCES    = gen_pinyin_table.cpp
 
-gen_pinyin_table_LDADD      = ../../src/storage/libstorage.la @GLIB2_LDFLAGS@
+gen_pinyin_table_LDADD      = ../../src/storage/libstorage.la @GLIB2_LIBS@ @DB_LIBS@
 
 gen_binary_files_SOURCES    = gen_binary_files.cpp
 
-gen_binary_files_LDADD      = ../../src/storage/libstorage.la @GLIB2_LDFLAGS@
+gen_binary_files_LDADD      = ../../src/storage/libstorage.la @GLIB2_LIBS@ @DB_LIBS@

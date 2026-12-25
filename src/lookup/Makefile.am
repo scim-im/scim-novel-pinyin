@@ -19,7 +19,7 @@ MAINTAINERCLEANFILES    = Makefile.in
 
 AM_CPPFLAGS		= -I$(top_srcdir)/src/include \
 			  -I$(top_srcdir)/src/storage \
-			  @GLIB2_CPPFLAGS@
+			  @GLIB2_CFLAGS@
 
 noinst_HEADERS		= lookup.h winner_tree.h
 
